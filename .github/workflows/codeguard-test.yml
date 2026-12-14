@@ -1,0 +1,29 @@
+
+name: CodeGuard CI Failure Lab
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  investigate-failing-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run deliberately failing regression test
+        run: |
+          python - <<'PY'
+          def calculate_total(price, tax):
+              return price + tax
+
+          actual = calculate_total(100, 18)
+          expected = 120
+
+          assert actual == expected, (
+              f"Expected {expected}, but got {actual}"
+          )
+          PY
