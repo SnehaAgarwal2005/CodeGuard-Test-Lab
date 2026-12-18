@@ -21,7 +21,7 @@ jobs:
               return price + tax
 
           actual = calculate_total(100, 18)
-          expected = 120
+          expected = 118
 
           assert actual == expected, (
               f"Expected {expected}, but got {actual}"
